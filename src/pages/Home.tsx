@@ -4,11 +4,12 @@ import {
   Package, Zap, Truck, PackageCheck, RotateCcw, Crown,
   ShieldCheck, MapPin, Clock, Boxes, Timer, ArrowRight,
 } from "lucide-react";
+import { FaAmazon } from "react-icons/fa";
 import { SiFlipkart } from "react-icons/si";
 
 function HeroGraphic() {
   return (
-    <div className="relative aspect-square max-w-lg mx-auto">
+    <div className="relative w-full aspect-square max-w-[min(100%,520px)] sm:max-w-[560px] lg:max-w-none lg:scale-110 xl:scale-[1.2] lg:origin-center mx-auto lg:mx-0">
       <div className="absolute inset-0 rounded-3xl bg-gradient-brand opacity-20 blur-3xl" />
       <svg viewBox="0 0 500 500" className="relative w-full h-full">
         <defs>
@@ -123,8 +124,8 @@ function StatsCounter({
 }
 
 const PARTNERS = [
-  { name: "Flipkart", icon: <SiFlipkart size={18} /> },
-  { name: "Amazon", icon: null },
+  { name: "Flipkart", icon: <SiFlipkart size={22} /> },
+  { name: "Amazon", icon: <FaAmazon size={22} /> },
 ];
 
 const SERVICES = [
@@ -236,7 +237,7 @@ export default function Home() {
           }}
         />
 
-        <div className="relative container-x py-24 lg:py-32 grid lg:grid-cols-2 gap-12 items-center">
+        <div className="relative container-x py-24 lg:py-28 xl:py-32 grid lg:grid-cols-[1fr_1.15fr] xl:grid-cols-2 gap-10 lg:gap-14 xl:gap-20 items-center">
           <div className="animate-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-muted-foreground mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse shrink-0" />
@@ -289,7 +290,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="animate-fade-up" style={{ animationDelay: "0.15s" }}>
+          <div className="animate-fade-up flex items-center justify-center lg:justify-end" style={{ animationDelay: "0.15s" }}>
             <HeroGraphic />
           </div>
         </div>
@@ -305,29 +306,23 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-16 bg-surface overflow-hidden">
-        <div className="container-x mb-10 text-center">
+      <section className="py-16 bg-surface">
+        <div className="container-x text-center">
           <Eyebrow>Trusted By</Eyebrow>
-          <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground">
+          <h2 className="text-2xl md:text-3xl font-display font-semibold text-foreground mb-10">
             India's Biggest E-commerce Platforms
           </h2>
-        </div>
-        <div className="relative">
-          <div className="flex overflow-hidden">
-            <div className="flex gap-4 animate-marquee pause-marquee whitespace-nowrap">
-              {[...PARTNERS, ...PARTNERS, ...PARTNERS, ...PARTNERS].map((p, i) => (
-                <div
-                  key={i}
-                  className="flex items-center gap-2.5 bg-card border border-border rounded-xl px-7 py-3.5 shrink-0 hover:border-accent/50 transition-all shadow-card"
-                >
-                  {p.icon && <span className="text-accent">{p.icon}</span>}
-                  <span className="font-display font-semibold text-sm text-card-foreground">{p.name}</span>
-                </div>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-5 md:gap-8">
+            {PARTNERS.map((p) => (
+              <div
+                key={p.name}
+                className="flex items-center gap-3 bg-card border border-border rounded-2xl px-10 py-4 md:px-12 md:py-5 min-w-[200px] justify-center hover:border-accent/50 transition-all shadow-card"
+              >
+                <span className="text-accent">{p.icon}</span>
+                <span className="font-display font-semibold text-base text-card-foreground">{p.name}</span>
+              </div>
+            ))}
           </div>
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-surface to-transparent pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-surface to-transparent pointer-events-none" />
         </div>
       </section>
 

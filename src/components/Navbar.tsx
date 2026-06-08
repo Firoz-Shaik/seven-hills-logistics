@@ -37,8 +37,8 @@ export default function Navbar() {
         scrolled ? "bg-surface/90 shadow-sm" : "bg-surface/60"
       }`}
     >
-      <div className="container-x">
-        <div className="flex items-center justify-between h-[68px]">
+      <div className="w-full max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-10 xl:px-14 2xl:px-16">
+        <div className="flex items-center justify-between h-[68px] w-full">
           {/* Brand */}
           <div
             className="flex items-center cursor-pointer gap-3"
