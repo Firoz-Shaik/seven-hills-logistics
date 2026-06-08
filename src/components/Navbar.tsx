@@ -103,17 +103,25 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div
-          className="md:hidden bg-surface-elevated border-b border-border absolute w-full shadow-card"
-          data-testid="nav-mobile-menu"
-        >
-          <div className="container-x py-3 flex flex-col gap-1">
-            <button onClick={() => navigateTo("/")} className="w-full text-left px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface rounded-lg transition-colors">Home</button>
-            <button onClick={() => scrollToSection("services")} className="w-full text-left px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface rounded-lg transition-colors">Services</button>
-            <button onClick={() => scrollToSection("key-solutions")} className="w-full text-left px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface rounded-lg transition-colors">Key Solutions</button>
-            <button onClick={() => navigateTo("/contact")} className="w-full text-left px-3 py-2.5 text-sm font-semibold text-accent hover:bg-accent/8 rounded-lg transition-colors">Contact Us</button>
+        <>
+          <button
+            type="button"
+            aria-label="Close menu"
+            className="md:hidden fixed inset-0 top-[68px] z-40 bg-foreground/30"
+            onClick={() => setIsOpen(false)}
+          />
+          <div
+            className="md:hidden absolute left-0 right-0 top-full z-50 bg-background border-b border-border shadow-elevated"
+            data-testid="nav-mobile-menu"
+          >
+            <div className="container-x py-3 flex flex-col gap-1">
+              <button onClick={() => navigateTo("/")} className="w-full text-left px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface rounded-lg transition-colors">Home</button>
+              <button onClick={() => scrollToSection("services")} className="w-full text-left px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface rounded-lg transition-colors">Services</button>
+              <button onClick={() => scrollToSection("key-solutions")} className="w-full text-left px-3 py-2.5 text-sm font-medium text-foreground hover:bg-surface rounded-lg transition-colors">Key Solutions</button>
+              <button onClick={() => navigateTo("/contact")} className="w-full text-left px-3 py-2.5 text-sm font-semibold text-accent hover:bg-accent/8 rounded-lg transition-colors">Contact Us</button>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </nav>
   );

@@ -209,7 +209,19 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export default function Home() {
   const [, setLocation] = useLocation();
+  const [showStickyCta, setShowStickyCta] = useState(true);
   const goContact = () => setLocation("/contact");
+
+  useEffect(() => {
+    const footer = document.getElementById("site-footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setShowStickyCta(!entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className="min-h-screen select-none">
@@ -468,16 +480,18 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="fixed bottom-0 left-0 right-0 md:hidden z-40 bg-background/90 backdrop-blur-sm border-t border-border p-4 flex items-center justify-between">
-        <span className="font-display font-semibold text-foreground text-sm">Ready to Ship?</span>
-        <button
-          onClick={goContact}
-          data-testid="button-sticky-cta"
-          className="bg-gradient-brand text-brand-foreground font-semibold px-6 py-2 rounded-lg text-sm shadow-elevated transition-all"
-        >
-          Contact Us
-        </button>
-      </div>
+      {showStickyCta && (
+        <div className="fixed bottom-0 left-0 right-0 md:hidden z-40 bg-background border-t border-border p-4 flex items-center justify-between shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+          <span className="font-display font-semibold text-foreground text-sm">Ready to Ship?</span>
+          <button
+            onClick={goContact}
+            data-testid="button-sticky-cta"
+            className="bg-gradient-brand text-brand-foreground font-semibold px-6 py-2 rounded-lg text-sm shadow-elevated transition-all"
+          >
+            Contact Us
+          </button>
+        </div>
+      )}
     </div>
   );
 }
